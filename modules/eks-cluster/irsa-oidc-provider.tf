@@ -4,7 +4,7 @@
 
 module "oidc_provider" {
   source  = "tedilabs/account/aws//modules/iam-oidc-identity-provider"
-  version = "~> 0.34.0"
+  version = "~> 0.35.0"
 
   count = var.irsa_oidc_provider.enabled ? 1 : 0
 
