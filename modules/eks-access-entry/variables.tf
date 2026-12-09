@@ -74,9 +74,13 @@ variable "kubernetes_permissions" {
   validation {
     condition = alltrue([
       for permission in var.kubernetes_permissions :
-      startswith(permission.policy, "arn:aws:eks::aws:cluster-access-policy/")
+      try(
+        provider::aws::arn_parse(permission.policy).service == "eks" &&
+        can(regex("^cluster-access-policy/.+$", provider::aws::arn_parse(permission.policy).resource)),
+        false,
+      )
     ])
-    error_message = "Valid values for `policy` are `arn:aws:eks::aws:cluster-access-policy/*`."
+    error_message = "Each `policy` must be an EKS cluster access policy ARN."
   }
 }
 
