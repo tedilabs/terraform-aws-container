@@ -76,12 +76,11 @@ variable "kubernetes_permissions" {
       for permission in var.kubernetes_permissions :
       try(
         provider::aws::arn_parse(permission.policy).service == "eks" &&
-        provider::aws::arn_parse(permission.policy).account_id == "aws" &&
         can(regex("^cluster-access-policy/.+$", provider::aws::arn_parse(permission.policy).resource)),
         false,
       )
     ])
-    error_message = "Each `policy` must be an AWS-managed EKS cluster access policy ARN."
+    error_message = "Each `policy` must be an EKS cluster access policy ARN."
   }
 }
 

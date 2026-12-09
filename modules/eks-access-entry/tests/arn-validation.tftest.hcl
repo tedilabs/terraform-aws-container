@@ -79,13 +79,3 @@ run "empty_policy" {
 
   expect_failures = [var.kubernetes_permissions]
 }
-
-run "customer_policy" {
-  command = plan
-
-  variables {
-    kubernetes_permissions = [{ policy = "arn:aws:eks::123456789012:cluster-access-policy/example" }]
-  }
-
-  expect_failures = [var.kubernetes_permissions]
-}
