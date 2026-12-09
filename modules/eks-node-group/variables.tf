@@ -166,9 +166,9 @@ variable "default_security_group" {
     (Optional) `ingress_rules` - A list of ingress rules in a security group. Defaults to `[]`. Each block of `ingress_rules` as defined below.
       (Optional) `id` - The ID of the ingress rule. This value is only used internally within Terraform code.
       (Optional) `description` - The description of the rule. Defaults to `Managed by Terraform.`.
-      (Required) `protocol` - The protocol to match. Note that if `protocol` is set to `-1`, it translates to all protocols, all port ranges, and `from_port` and `to_port` values should not be defined.
-      (Required) `from_port` - The start of port range for the protocols.
-      (Required) `to_port` - The end of port range for the protocols.
+      (Required) `protocol` - The protocol to match. If `protocol` is `-1`, the rule allows all protocols and ports. Omit `from_port` and `to_port`; explicitly supplied port values are ignored for this protocol.
+      (Optional) `from_port` - The start of the TCP/UDP port range, or an ICMP/ICMPv6 type. Required for TCP and UDP; omit for protocol `-1`.
+      (Optional) `to_port` - The end of the TCP/UDP port range, or an ICMP/ICMPv6 code. Required for TCP and UDP; omit for protocol `-1`.
       (Optional) `ipv4_cidrs` - The IPv4 network ranges to allow, in CIDR notation.
       (Optional) `ipv6_cidrs` - The IPv6 network ranges to allow, in CIDR notation.
       (Optional) `prefix_lists` - The prefix list IDs to allow.
@@ -177,9 +177,9 @@ variable "default_security_group" {
     (Optional) `egress_rules` - A list of egress rules in a security group. Defaults to `[{ id = "default", protocol = -1, from_port = 1, to_port=65535, ipv4_cidrs = ["0.0.0.0/0"] }]`. Each block of `egress_rules` as defined below.
       (Required) `id` - The ID of the egress rule. This value is only used internally within Terraform code.
       (Optional) `description` - The description of the rule. Defaults to `Managed by Terraform.`.
-      (Required) `protocol` - The protocol to match. Note that if `protocol` is set to `-1`, it translates to all protocols, all port ranges, and `from_port` and `to_port` values should not be defined.
-      (Required) `from_port` - The start of port range for the protocols.
-      (Required) `to_port` - The end of port range for the protocols.
+      (Required) `protocol` - The protocol to match. If `protocol` is `-1`, the rule allows all protocols and ports. Omit `from_port` and `to_port`; explicitly supplied port values are ignored for this protocol.
+      (Optional) `from_port` - The start of the TCP/UDP port range, or an ICMP/ICMPv6 type. Required for TCP and UDP; omit for protocol `-1`.
+      (Optional) `to_port` - The end of the TCP/UDP port range, or an ICMP/ICMPv6 code. Required for TCP and UDP; omit for protocol `-1`.
       (Optional) `ipv4_cidrs` - The IPv4 network ranges to allow, in CIDR notation.
       (Optional) `ipv6_cidrs` - The IPv6 network ranges to allow, in CIDR notation.
       (Optional) `prefix_lists` - The prefix list IDs to allow.
@@ -195,8 +195,8 @@ variable "default_security_group" {
         id              = optional(string)
         description     = optional(string, "Managed by Terraform.")
         protocol        = string
-        from_port       = number
-        to_port         = number
+        from_port       = optional(number)
+        to_port         = optional(number)
         ipv4_cidrs      = optional(list(string), [])
         ipv6_cidrs      = optional(list(string), [])
         prefix_lists    = optional(list(string), [])
@@ -210,8 +210,8 @@ variable "default_security_group" {
         id              = string
         description     = optional(string, "Managed by Terraform.")
         protocol        = string
-        from_port       = number
-        to_port         = number
+        from_port       = optional(number)
+        to_port         = optional(number)
         ipv4_cidrs      = optional(list(string), [])
         ipv6_cidrs      = optional(list(string), [])
         prefix_lists    = optional(list(string), [])
