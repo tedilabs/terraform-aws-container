@@ -1,0 +1,34 @@
+name: Terraform - Docs Autofix
+
+
+on:
+  # Not `pull_request_target`: Dependabot secrets are readable only from Dependabot-triggered `pull_request` runs.
+  pull_request:
+    paths:
+    - modules/**
+
+
+permissions: {}
+
+
+jobs:
+  docs-autofix:
+    name: Docs Autofix
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    uses: tedilabs/github-actions/.github/workflows/terraform.modules.docs-autofix.yaml@main
+
+    permissions:
+      contents: read
+
+    with:
+      paths: |
+        modules/**
+      paths_max_depth: "2"
+      terraform_docs_config_file: .terraform-docs.yml
+      terraform_docs_args: --sort-by required
+
+    secrets:
+      github_app_client_id: ${{ secrets.TERRAFORM_DOCS_GITHUB_APP_CLIENT_ID }}
+      github_app_private_key: ${{ secrets.TERRAFORM_DOCS_GITHUB_APP_PRIVATE_KEY }}
