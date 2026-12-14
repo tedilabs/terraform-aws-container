@@ -15,7 +15,7 @@ jobs:
   docs-autofix:
     name: Docs Autofix
     if: >-
-      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository
     uses: tedilabs/github-actions/.github/workflows/terraform.modules.docs-autofix.yaml@main
 
