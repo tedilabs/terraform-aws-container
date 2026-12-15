@@ -23,12 +23,12 @@ locals {
 # - `kubernetes_username`
 # - `kubernetes_groups`
 module "node" {
+  source = "../eks-access-entry"
+
   for_each = {
     for entry in var.node_access_entries :
     entry.name => entry
   }
-
-  source = "../eks-access-entry"
 
   region = var.region
 
@@ -63,12 +63,12 @@ module "node" {
 ###################################################
 
 module "user" {
+  source = "../eks-access-entry"
+
   for_each = {
     for entry in var.user_access_entries :
     entry.name => entry
   }
-
-  source = "../eks-access-entry"
 
   region = var.region
 
