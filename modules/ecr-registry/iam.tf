@@ -3,10 +3,10 @@
 ###################################################
 
 module "role__pull_through_cache" {
-  count = var.default_pull_through_cache_role.enabled ? 1 : 0
-
   source  = "tedilabs/account/aws//modules/iam-role"
   version = "~> 0.35.0"
+
+  count = var.default_pull_through_cache_role.enabled ? 1 : 0
 
   name = coalesce(
     var.default_pull_through_cache_role.name,
