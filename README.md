@@ -13,6 +13,7 @@ Terraform module which creates resources for container services on AWS.
 - [eks-cluster](./modules/eks-cluster)
 - [eks-fargate-profile](./modules/eks-fargate-profile)
 - [eks-iam-access](./modules/eks-iam-access)
+- [eks-managed-node-group](./modules/eks-managed-node-group)
 - [eks-max-pods](./modules/eks-max-pods)
 - [eks-official-image](./modules/eks-official-image)
 
@@ -31,6 +32,7 @@ Terraform Modules from [this package](https://github.com/tedilabs/terraform-aws-
 - **AWS EKS (Elastic Kubernetes Service)**
   - Control Plane
   - Add-on
+  - Managed Node Group
   - Self-Managed Node Group (with ASG)
   - Fargate Profile
   - Access Entry & Access Policy
