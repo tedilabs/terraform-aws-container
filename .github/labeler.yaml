@@ -34,6 +34,11 @@
   - any-glob-to-any-file:
     - modules/eks-iam-access/**/*
 
+":floppy_disk: eks-managed-node-group":
+- changed-files:
+  - any-glob-to-any-file:
+    - modules/eks-managed-node-group/**/*
+
 ":floppy_disk: eks-max-pods":
 - changed-files:
   - any-glob-to-any-file:
