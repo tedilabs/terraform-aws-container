@@ -4,7 +4,7 @@
 
 module "role" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = var.default_cluster_role.enabled ? 1 : 0
 
@@ -54,7 +54,7 @@ module "role" {
 
 module "role__node" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = var.default_node_role.enabled ? 1 : 0
 
