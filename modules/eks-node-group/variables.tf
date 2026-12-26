@@ -267,6 +267,13 @@ variable "node_taints" {
   nullable    = false
 }
 
+variable "pre_bootstrap_script" {
+  description = "(Optional) Shell script to run before bootstrapping the EKS node. Use this to configure host prerequisites before kubelet starts."
+  type        = string
+  default     = ""
+  nullable    = false
+}
+
 variable "bootstrap_extra_args" {
   description = "(Optional) Extra arguments to add to the `/etc/eks/bootstrap.sh`."
   type        = list(string)

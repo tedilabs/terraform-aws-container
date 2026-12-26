@@ -32,6 +32,7 @@ locals {
   ))
   userdata = templatefile("${path.module}/templates/userdata.sh.tpl", {
     cluster_name         = var.cluster_name,
+    pre_bootstrap_script = var.pre_bootstrap_script,
     bootstrap_extra_args = join(" ", local.bootstrap_extra_args),
     kubelet_extra_args   = join(" ", local.kubelet_extra_args)
   })
