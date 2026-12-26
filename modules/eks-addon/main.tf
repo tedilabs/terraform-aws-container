@@ -27,6 +27,14 @@ resource "aws_eks_addon" "this" {
   addon_name    = var.name
   addon_version = var.addon_version
 
+  dynamic "namespace_config" {
+    for_each = var.namespace != null ? [var.namespace] : []
+
+    content {
+      namespace = namespace_config.value
+    }
+  }
+
   configuration_values        = var.configuration
   resolve_conflicts_on_create = var.conflict_resolution_strategy_on_create
   resolve_conflicts_on_update = var.conflict_resolution_strategy_on_update

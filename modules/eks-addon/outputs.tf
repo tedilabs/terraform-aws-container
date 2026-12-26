@@ -43,6 +43,11 @@ output "is_latest" {
   value       = aws_eks_addon.this.addon_version == data.aws_eks_addon_version.latest.version
 }
 
+output "namespace" {
+  description = "The Kubernetes namespace in which the EKS add-on is installed."
+  value       = one(aws_eks_addon.this.namespace_config[*].namespace)
+}
+
 output "configuration" {
   description = "The set of configuration values for the add-on."
   value       = aws_eks_addon.this.configuration_values
@@ -104,6 +109,6 @@ output "resource_group" {
 #   value = {
 #     for k, v in aws_eks_addon.this :
 #     k => v
-#     if !contains(["id", "arn", "cluster_name", "addon_name", "addon_version", "service_account_role_arn", "resolve_conflicts_on_create", "resolve_conflicts_on_update", "created_at", "modified_at", "tags", "tags_all", "timeouts", "region", "preserve", "configuration_values", "pod_identity_association"], k)
+#     if !contains(["id", "arn", "cluster_name", "addon_name", "addon_version", "service_account_role_arn", "resolve_conflicts_on_create", "resolve_conflicts_on_update", "created_at", "modified_at", "tags", "tags_all", "timeouts", "region", "preserve", "configuration_values", "namespace_config", "pod_identity_association"], k)
 #   }
 # }
