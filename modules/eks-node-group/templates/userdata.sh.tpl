@@ -3,6 +3,10 @@
 set -euf -o pipefail
 
 
+%{ if pre_bootstrap_script != "" ~}
+${pre_bootstrap_script}
+
+%{ endif ~}
 # Bootstrap and join the cluster
 # `--apiserver-endpoint` and `--b64-cluster-ca` are optional
 /etc/eks/bootstrap.sh \
