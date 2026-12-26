@@ -4,20 +4,48 @@ This module creates following resources.
 
 - `aws_eks_addon`
 
+## Usage
+
+```hcl
+module "ebs_csi" {
+  source = "tedilabs/container/aws//modules/eks-addon"
+
+  cluster_name = "example"
+  name         = "aws-ebs-csi-driver"
+  namespace    = "storage-system"
+}
+```
+
+Omit `namespace` to let Amazon EKS select the add-on's default namespace at creation. Changing the namespace replaces the add-on. Use `module.ebs_csi.namespace` to read the namespace reported by EKS.
+
+## Import
+
+To manage an existing add-on, match its namespace in the module configuration and use its cluster and add-on names as the resource identity.
+
+```hcl
+import {
+  to = module.ebs_csi.aws_eks_addon.this
+  identity = {
+    cluster_name = "example"
+    addon_name   = "aws-ebs-csi-driver"
+  }
+}
+```
+
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
 | Name | Version |
 | ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.16 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.12 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.42 |
 | <a name="requirement_telemetry"></a> [telemetry](#requirement\_telemetry) | >= 0.2.0 |
 
 ## Providers
 
 | Name | Version |
 | ---- | ------- |
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.12 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.42 |
 
 ## Modules
 
@@ -45,6 +73,7 @@ This module creates following resources.
 | <a name="input_conflict_resolution_strategy_on_create"></a> [conflict\_resolution\_strategy\_on\_create](#input\_conflict\_resolution\_strategy\_on\_create) | (Optional) How to resolve field value conflicts when migrating a self-managed add-on to an EKS add-on. Valid values are `NONE` and `OVERWRITE`. Defaults to `OVERWRITE`.<br/>    `NONE` - If the self-managed version of the add-on is installed on the cluster, Amazon EKS doesn't change the value. Creation of the add-on might fail.<br/>    `OVERWRITE` - If the self-managed version of the add-on is installed on your cluster and the Amazon EKS default value is different than the existing value, Amazon EKS changes the value to the Amazon EKS default value. | `string` | `"OVERWRITE"` | no |
 | <a name="input_conflict_resolution_strategy_on_update"></a> [conflict\_resolution\_strategy\_on\_update](#input\_conflict\_resolution\_strategy\_on\_update) | (Optional) How to resolve field value conflicts for an EKS add-on if you've changed a value from the EKS default value. Valid values are `NONE`, `OVERWRITE` and `PRESERVE`. Defaults to `OVERWRITE`.<br/>    `NONE` - Amazon EKS doesn't change the value. The update might fail.<br/>    `OVERWRITE` - Amazon EKS overwrites the changed value back to the Amazon EKS default value.<br/>    `PRESERVE` - Amazon EKS preserves the value. If you choose this option, we recommend that you test any field and value changes on a non-production cluster before updating the add-on on the production cluster. | `string` | `"OVERWRITE"` | no |
 | <a name="input_module_tags_enabled"></a> [module\_tags\_enabled](#input\_module\_tags\_enabled) | (Optional) Whether to create AWS Resource Tags for the module information. | `bool` | `true` | no |
+| <a name="input_namespace"></a> [namespace](#input\_namespace) | (Optional) The Kubernetes namespace in which to install the EKS add-on. If omitted, Amazon EKS uses the add-on's default namespace on creation. Changing the namespace requires replacing the add-on. | `string` | `null` | no |
 | <a name="input_pod_identity_associations"></a> [pod\_identity\_associations](#input\_pod\_identity\_associations) | (Optional) A list of configurations for EKS Pod Identity associations for the add-on. Each block of `pod_identity_association` as defined below.<br/>    (Required) `service_account` - The name of the Kubernetes service account to associate with the IAM role.<br/>    (Required) `iam_role` - The ARN (Amazon Resource Name) of the IAM role to associate with the Kubernetes service account. The EKS Pod Identity agent manages credentials to assume this role for applications in the containers in the pods that use this service account. | <pre>list(object({<br/>    service_account = string<br/>    iam_role        = string<br/>  }))</pre> | `[]` | no |
 | <a name="input_preserve_on_delete"></a> [preserve\_on\_delete](#input\_preserve\_on\_delete) | (Optional) Whether to preserve the created Kubernetes resources on the cluster when deleting the EKS add-on. Defaults to `false`. | `bool` | `false` | no |
 | <a name="input_region"></a> [region](#input\_region) | (Optional) The region in which to create the module resources. If not provided, the module resources will be created in the provider's configured region. | `string` | `null` | no |
@@ -69,6 +98,7 @@ This module creates following resources.
 | <a name="output_is_latest"></a> [is\_latest](#output\_is\_latest) | Whether the EKS add-on version is the latest available. |
 | <a name="output_latest_version"></a> [latest\_version](#output\_latest\_version) | The latest version of the EKS add-on compatible with the EKS cluster version. |
 | <a name="output_name"></a> [name](#output\_name) | The name of the EKS add-on. |
+| <a name="output_namespace"></a> [namespace](#output\_namespace) | The Kubernetes namespace in which the EKS add-on is installed. |
 | <a name="output_pod_identity_associations"></a> [pod\_identity\_associations](#output\_pod\_identity\_associations) | The list of pod identity associations for the EKS add-on. |
 | <a name="output_region"></a> [region](#output\_region) | The AWS region this module resources resides in. |
 | <a name="output_resource_group"></a> [resource\_group](#output\_resource\_group) | The resource group created to manage resources in this module. |

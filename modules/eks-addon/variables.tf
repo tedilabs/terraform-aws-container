@@ -24,6 +24,13 @@ variable "addon_version" {
   nullable    = true
 }
 
+variable "namespace" {
+  description = "(Optional) The Kubernetes namespace in which to install the EKS add-on. If omitted, Amazon EKS uses the add-on's default namespace on creation. Changing the namespace requires replacing the add-on."
+  type        = string
+  default     = null
+  nullable    = true
+}
+
 variable "configuration" {
   description = "(Optional) The set of configuration values for the add-on. This JSON string value must match the JSON schema derived from `describe-addon-configuration`."
   type        = string
