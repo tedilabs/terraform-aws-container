@@ -61,7 +61,7 @@ variable "pod_execution_role" {
 
 variable "selectors" {
   description = <<EOF
-  (Optional) A list of configurations for selecting Kubernetes Pods to execute with this EKS Fargate Profile. Each block of `selectors` as defined below.
+  (Required) A list of one or more selectors that determine which Kubernetes Pods run on this EKS Fargate profile. Each selector has the following attributes.
     (Required) `namespace` - Kubernetes namespace for selection.
     (Optional) `labels` - Key-value map of Kubernetes labels for selection.
   EOF
@@ -69,7 +69,6 @@ variable "selectors" {
     namespace = string
     labels    = optional(map(string), {})
   }))
-  default  = []
   nullable = false
 
   validation {
